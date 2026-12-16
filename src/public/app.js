@@ -85,7 +85,7 @@ function renderLinea() {
       </div>
     </div>
     <div class="line-meta">
-      <div><span>Saldo</span><strong>${fmtMoney(lineaActual.saldo)}</strong></div>
+      <div><span>Saldo</span><strong>${fmtMoney(lineaActual.saldo)} ${Number(lineaActual.saldo) < 2 ? `<span class=\"badge warn\" style=\"margin-left:4px;\">Saldo bajo</span>` : ""}</strong></div>
       <div><span>Datos</span><strong>${Number(lineaActual.datosGb).toFixed(1)} GB</strong></div>
     </div>
   `;

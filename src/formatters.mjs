@@ -38,3 +38,7 @@ export function construirResumenCompra(paquete, linea) {
     vigencia: `${paquete.vigenciaDias} días`
   };
 }
+
+export function tieneSaldoBajo(saldo, umbral = 2) {
+  return Number(saldo ?? 0) < umbral;
+}

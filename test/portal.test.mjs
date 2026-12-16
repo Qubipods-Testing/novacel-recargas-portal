@@ -5,7 +5,8 @@ import {
   formatearMoneda,
   formatearTelefono,
   resumirEstadoLinea,
-  construirResumenCompra
+  construirResumenCompra,
+  tieneSaldoBajo
 } from "../src/formatters.mjs";
 import { crearServidorPortal } from "../src/server.mjs";
 
@@ -41,4 +42,9 @@ test("servidor del portal responde /health y la página principal", async () => 
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
+});
+
+test("tieneSaldoBajo identifica líneas con saldo menor a $2", () => {
+  assert.equal(tieneSaldoBajo(1.75), true);
+  assert.equal(tieneSaldoBajo(2.0), false);
 });
