@@ -1,0 +1,15 @@
+{
+  "name": "novacel-recargas-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portal web de recargas prepago y paquetes de datos de NovaCel.",
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check src/main.mjs src/server.mjs src/formatters.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaCel · Portal de Recargas</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <strong>NovaCel</strong>
+          <span class="brand-sub">Portal de Recargas Prepago</span>
+        </div>
+      </div>
+      <div class="api-pill" id="apiStatus">Conectando con backend…</div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Recarga tu línea en segundos</h1>
+        <p>Consulta el estado de la línea, elige saldo o paquete 5G y confirma con acreditación inmediata.</p>
+      </section>
+
+      <div class="grid">
+        <section class="card">
+          <div class="step-label">1. Identifica la línea</div>
+          <form id="lookupForm" class="lookup-row">
+            <input
+              id="msisdnInput"
+              type="text"
+              placeholder="Ej. 5550101001"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn-primary">Consultar</button>
+          </form>
+
+          <div class="quick-chips">
+            <span>Líneas de prueba:</span>
+            <button type="button" class="chip" data-msisdn="5550101001">555 010 1001 · Activa</button>
+            <button type="button" class="chip" data-msisdn="5550104004">555 010 4004 · VIP</button>
+            <button type="button" class="chip" data-msisdn="5550103003">555 010 3003 · Suspendida</button>
+          </div>
+
+          <div id="lineCard" class="line-card hidden"></div>
+          <div id="lookupError" class="alert alert-danger hidden"></div>
+
+          <div class="step-label" style="margin-top: 24px">2. Elige recarga o paquete</div>
+          <div id="packagesGrid" class="packages-grid"></div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="card summary-card">
+            <h2>Resumen de operación</h2>
+            <div id="summaryBody" class="summary-empty">
+              Consulta una línea y selecciona un paquete para continuar.
+            </div>
+            <button id="confirmBtn" class="btn-accent full-width" disabled>Confirmar recarga</button>
+            <div id="txFeedback" class="hidden"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2>Últimas recargas</h2>
+              <button id="refreshHistoryBtn" class="btn-ghost" type="button">Actualizar</button>
+            </div>
+            <ul id="historyList" class="history-list"></ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <script src="/config.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
